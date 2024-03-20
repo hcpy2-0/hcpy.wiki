@@ -35,6 +35,43 @@ light:
           {"uid":53253,"value":true}
         {%- endif -%}
     command_off_template: '{"uid":53253,"value":false}'
+
+  - name: "Hood Ambient Light"
+    schema: template
+    state_topic: "homeconnect/hood/state"
+    state_template: "{{ iif(value_json.AmbientLightEnabled, 'on', 'off') }}"
+    availability:
+      - topic:  "homeconnect/LWT"
+    brightness_template: "{{ value_json.AmbientLightBrightness | float | multiply(2.55) | round(0) }}"
+    command_topic: "homeconnect/hood/set"
+    command_on_template: >
+        {%- if brightness is defined -%}
+          [{"uid":588,"value":{{ [10,brightness | float | multiply(0.39215686) | round(0)]|max }} }]
+        {%- elif red is defined -%}
+         [{"uid":589,"value":1},{"uid":590,"value":"{{ '#%02x%02x%02x' % (red,green,blue) }}"}]
+        {%- else -%}
+          [{"uid":587,"value":true}]
+        {%- endif -%}
+    command_off_template: '{"uid":587,"value":false}'
+    # There are multiple preset colours indicated by Color2
+    red_template: >
+      {%- if value_json.AmbientLightColor == "CustomColor" -%}
+        {{ value_json.AmbientLightCustomColor.strip('#')[:2] | int(base=16) }}
+      {%- else -%}
+        0
+      {%- endif -%}
+    green_template: >
+      {%- if value_json.AmbientLightColor == "CustomColor" -%}
+        {{ value_json.AmbientLightCustomColor.strip('#')[2:4] | int(base=16) }}
+      {%- else -%}
+        0
+      {%- endif -%}
+    blue_template: >
+      {%- if value_json.AmbientLightColor == "CustomColor" -%}
+        {{ value_json.AmbientLightCustomColor.strip('#')[4:6] | int(base=16) }}
+      {%- else -%}
+        0
+      {%- endif -%}
 ```
 
 ## Refrigerator/Freezers
