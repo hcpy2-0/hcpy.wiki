@@ -1,4 +1,8 @@
-HCPY acts as an MQTT bridge between HomeConnect devices. HomeAssistant can integrate this by creating entities using the `mqtt` yaml configuration.
+HCPY acts as an MQTT bridge between HomeConnect devices. HomeAssistant can integrate this by creating entities using the `mqtt` yaml configuration. This can be loaded by the main HA configuration.yaml with the following entry:
+
+```yaml
+mqtt: !include mqtt.yaml
+```
 
 # Example Entities
 
@@ -72,6 +76,7 @@ sensor:
 ## Coffee Machine
 
 ```yaml
+sensor:
 - unique_id: "coffee_machine"
   name: "Coffee Machine"
   state_topic: "homeconnect/coffeemaker/state"
