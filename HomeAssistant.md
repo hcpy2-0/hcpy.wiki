@@ -19,13 +19,13 @@ fan:
     command_template: "{{ iif(value == 'On', '{\"uid\":539,\"value\":2}', '{\"uid\":539,\"value\":1}') }}"
     payload_on: "On"
     payload_off: "Off"
+light:
   - name: "Hood Work Light"
     schema: template
     state_topic: "homeconnect/hood/state"
     state_template: "{{ iif(value_json.Lighting, 'on', 'off') }}"
-    availability_topic: "homeconnect/LWT"
-    payload_available: "Online"
-    payload_not_available: "Offline"
+    availability:
+      - topic:  "homeconnect/LWT"
     brightness_template: "{{ value_json.LightingBrightness | float | multiply(2.55) | round(0) }}"
     command_topic: "homeconnect/hood/set"
     command_on_template: >
