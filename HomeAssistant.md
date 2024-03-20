@@ -92,7 +92,7 @@ binary_sensor:
 ## Refrigerator
 
 Neff N90 KI8815OD0/01
-```
+```yaml
 binary_sensor:
   - name: "Fridge Door"
     state_topic: "homeconnect/refrigerator/state"
