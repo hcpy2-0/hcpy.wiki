@@ -75,7 +75,7 @@ light:
       {%- endif -%}
 ```
 
-## Freezers
+## Freezer
 
 Neff N50 GU7212FE0G/01
 
@@ -89,7 +89,7 @@ binary_sensor:
     device_class: door
     json_attributes_topic: "homeconnect/freezer/state"
 ```
-## Refrigerators
+## Refrigerator
 
 Neff N90 KI8815OD0/01
 ```
