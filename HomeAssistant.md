@@ -54,6 +54,7 @@ binary_sensor:
 ## Dishwasher
 
 ```yaml
+sensor:
   - name: "Dishwasher"
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.PowerState }}"
