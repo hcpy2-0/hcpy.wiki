@@ -19,20 +19,22 @@ fan:
     command_template: "{{ iif(value == 'On', '{\"uid\":539,\"value\":2}', '{\"uid\":539,\"value\":1}') }}"
     payload_on: "On"
     payload_off: "Off"
-light:
-  - name: "Hood Work Light" # We can only turn the light on, but not off as no command_template
+  - name: "Hood Work Light"
+    schema: template
     state_topic: "homeconnect/hood/state"
-    state_value_template: "{{ value_json.Lighting }}"
-    brightness_state_topic: "homeconnect/hood/state"
-    brightness_value_template: "{{ value_json.LightingBrightness }}"
-    brightness_command_topic: "homeconnect/hood/set"
-    brightness_command_template: "{{ '{\"uid\":53254,\"value\":' + value|string + '}'  }}"
-    brightness_scale: 100
+    state_template: "{{ iif(value_json.Lighting, 'on', 'off') }}"
+    availability_topic: "homeconnect/LWT"
+    payload_available: "Online"
+    payload_not_available: "Offline"
+    brightness_template: "{{ value_json.LightingBrightness | float | multiply(2.55) | round(0) }}"
     command_topic: "homeconnect/hood/set"
-    on_command_type: brightness
-    #command_template: "{{ iif(value == 'on', '{\"uid\":53253,\"value\":true}', '{\"uid\":53253,\"value\":false}') }}" WIP - HA MQTT settings doesn't allow this to be configured
-    payload_on: true
-    payload_off: false
+    command_on_template: >
+        {%- if brightness is defined -%}
+          {"uid":53254,"value":{{ [10,brightness | float | multiply(0.39215686) | round(0)]|max }} }
+        {%- else -%}
+          {"uid":53253,"value":true}
+        {%- endif -%}
+    command_off_template: '{"uid":53253,"value":false}'
 ```
 
 ## Refrigerator/Freezers
