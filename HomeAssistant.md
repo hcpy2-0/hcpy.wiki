@@ -10,6 +10,7 @@ The following examples could be used as a basis for the entities in HomeAssistan
 
 ## Extractor Fan
 
+Neff N90 D96IKW1SOB/04
 ```yaml
 fan:
   - name: "Hood"
@@ -74,7 +75,9 @@ light:
       {%- endif -%}
 ```
 
-## Refrigerator/Freezers
+## Freezers
+
+Neff N50 GU7212FE0G/01
 
 ```yaml
 binary_sensor:
@@ -85,6 +88,12 @@ binary_sensor:
     payload_off: "Closed"
     device_class: door
     json_attributes_topic: "homeconnect/freezer/state"
+```
+## Refrigerators
+
+Neff N90 KI8815OD0/01
+```
+binary_sensor:
   - name: "Fridge Door"
     state_topic: "homeconnect/refrigerator/state"
     value_template: "{{ value_json.DoorState }}" # Also Refrigerator
@@ -95,6 +104,8 @@ binary_sensor:
 ```
 
 ## Dishwasher
+
+Neff N90 S189YCX02E/38
 
 ```yaml
 sensor:
