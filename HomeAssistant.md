@@ -14,12 +14,19 @@ Neff N90 D96IKW1SOB/04
 ```yaml
 fan:
   - name: "Hood"
+    unique_id: "hood_fan_SERIAL"
     state_topic: "homeconnect/hood/state"
     state_value_template: "{{ value_json.PowerState }}"
     command_topic: "homeconnect/hood/set"
     command_template: "{{ iif(value == 'On', '{\"uid\":539,\"value\":2}', '{\"uid\":539,\"value\":1}') }}"
     payload_on: "On"
     payload_off: "Off"
+    device:
+      identifiers: "extractor_fan_hood_SERIAL"
+      name: "Hood"
+      manufacturer: "Neff"
+      model: "N90"
+      serial_number: "SERIAL"
 light:
   - name: "Hood Work Light"
     schema: template
@@ -36,7 +43,8 @@ light:
           {"uid":53253,"value":true}
         {%- endif -%}
     command_off_template: '{"uid":53253,"value":false}'
-
+    device:
+      identifiers: "extractor_fan_hood_SERIAL"
   - name: "Hood Ambient Light"
     schema: template
     state_topic: "homeconnect/hood/state"
@@ -73,6 +81,8 @@ light:
       {%- else -%}
         0
       {%- endif -%}
+    device:
+      identifiers: "extractor_fan_hood_SERIAL"
 ```
 
 ## Freezer
@@ -110,17 +120,27 @@ Neff N90 S189YCX02E/38
 ```yaml
 sensor:
   - name: "Dishwasher"
+    unique_id: "dishwasher_SERIAL"
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.PowerState }}"
     payload_on: "On"
     payload_off: "Off"
     json_attributes_topic: "homeconnect/dishwasher/state"
+    device:
+      identifiers: "dishwasher_SERIAL"
+      name: "Dishwasher"
+      manufacturer: "Neff"
+      model: "N90"
+      serial_number: "SERIAL"
   - name: "Dishwasher Door"
+    unique_id: "dishwasher_door_SERIAL"
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.DoorState }}"
     payload_on: "Open"
     payload_off: "Closed"
     device_class: door
+    device:
+      identifiers: "dishwasher_SERIAL"
 ```
 
 ## Coffee Machine
