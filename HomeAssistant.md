@@ -189,8 +189,10 @@ service: mqtt.publish
 metadata: {}
 data:
   topic: homeconnect/coffeemaker/set
-  payload: "{\"uid\":539,\"value\":2}"
+  payload: '[{"uid":539,"value":2}]'
 ```
+
+Multiple values can be set in the array to configure multiple items at the same time.
 
 ## Active Program
 
@@ -205,8 +207,9 @@ sequence:
     metadata: {}
     data:
       topic: homeconnect/dishwasher/activeProgram
-      payload: "{\"program\":8196,\"options\":[{\"uid\":558,\"value\":600}]}"
+      payload: '[{"program":8196,"options":[{"uid":558,"value":600}]}]'
 mode: single
 icon: mdi:dishwasher
 ```
 
+The `options` array is optional, programs can be triggered with no additional options without it.
