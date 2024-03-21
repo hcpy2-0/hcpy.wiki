@@ -34,7 +34,7 @@ light:
     state_template: "{{ iif(value_json.Lighting, 'on', 'off') }}"
     availability:
       - topic:  "homeconnect/LWT"
-    brightness_template: "{{ value_json.LightingBrightness | float | multiply(2.55) | round(0) }}"
+    brightness_template: "{{ value_json.LightingBrightness | float(0) | multiply(2.55) | round(0) }}"
     command_topic: "homeconnect/hood/set"
     command_on_template: >
         {%- if brightness is defined -%}
@@ -55,7 +55,7 @@ light:
     command_topic: "homeconnect/hood/set"
     command_on_template: >
         {%- if brightness is defined -%}
-          [{"uid":588,"value":{{ [10,brightness | float | multiply(0.39215686) | round(0)]|max }} }]
+          [{"uid":588,"value":{{ [10,brightness | float(0) | multiply(0.39215686) | round(0)]|max }} }]
         {%- elif red is defined -%}
          [{"uid":589,"value":1},{"uid":590,"value":"{{ '#%02x%02x%02x' % (red,green,blue) }}"}]
         {%- else -%}
