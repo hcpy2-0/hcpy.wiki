@@ -91,13 +91,72 @@ Neff N50 GU7212FE0G/01
 
 ```yaml
 binary_sensor:
-  - name: "Freezer Door"
+  - name: "Door"
+    unique_id: "freezer_door_SERIAL"
     state_topic: "homeconnect/freezer/state"
     value_template: "{{ value_json.Freezer }}"
     payload_on: "Open"
     payload_off: "Closed"
     device_class: door
     json_attributes_topic: "homeconnect/freezer/state"
+    device:
+      identifiers: "freezer"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+switch:
+  - name: "Eco Mode"
+    unique_id: "freezer_eco_mode_SERIAL"
+    state_topic: "homeconnect/freezer/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":8224,"value":true}]'
+    payload_off: '[{"uid":8224,"value":false}]'
+    command_topic: "homeconnect/freezer/set"
+    value_template: "{{ value_json.EcoMode }}"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+    device:
+      identifiers: "freezer"
+      name: "Freezer"
+      manufacturer: "Neff"
+      model: "N50 GU7212FE0G/01"
+      serial_number: "253120427205004146"
+  - name: "Super Mode"
+    unique_id: "freezer_super_mode_SERIAL"
+    state_topic: "homeconnect/freezer/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":8208,"value":true}]'
+    payload_off: '[{"uid":8208,"value":false}]'
+    command_topic: "homeconnect/freezer/set"
+    value_template: "{{ value_json.SuperMode }}"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+    device:
+      identifiers: "freezer"
+number:
+  - name: "Set Point Temperature"
+    unique_id: "freezer_set_point_temperature_SERIAL"
+    state_topic: "homeconnect/freezer/state"
+    value_template: "{{ value_json.SetpointTemperature }}"
+    command_topic: "homeconnect/freezer/set"
+    command_template: "[{\"uid\":8198,\"value\": {{ value }} }]"
+    min: -24
+    max: -16
+    icon: mdi:snowflake-thermometer
+    unit_of_measurement: "°C"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+    device:
+      identifiers: "freezer"
 ```
 ## Refrigerator
 
