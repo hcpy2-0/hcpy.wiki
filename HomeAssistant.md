@@ -35,7 +35,10 @@ light:
     availability:
       - topic:  "homeconnect/LWT"
     brightness_template: >
-      {% if value_json.AmbientLightEnabled %}
+  brightness_template: >
+      {% if value_json.AmbientLightEnabled and value_json.AmbientLightColor == "CustomColor" %}
+        255
+      {% elif value_json.AmbientLightEnabled %}
         {{ value_json.AmbientLightBrightness | float(0) | multiply(2.55) | round(0) }}
       {% else %}
         0
