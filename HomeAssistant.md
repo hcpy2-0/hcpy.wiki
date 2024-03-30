@@ -101,6 +101,10 @@ binary_sensor:
     json_attributes_topic: "homeconnect/freezer/state"
     device:
       identifiers: "freezer"
+      name: "Freezer"
+      manufacturer: "Neff"
+      model: "N50 GU7212FE0G/01"
+      serial_number: "SERIAL"
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
@@ -121,10 +125,6 @@ switch:
     availability_mode: latest
     device:
       identifiers: "freezer"
-      name: "Freezer"
-      manufacturer: "Neff"
-      model: "N50 GU7212FE0G/01"
-      serial_number: "253120427205004146"
   - name: "Super Mode"
     unique_id: "freezer_super_mode_SERIAL"
     state_topic: "homeconnect/freezer/state"
@@ -170,6 +170,49 @@ binary_sensor:
     payload_off: "Closed"
     device_class: door
     json_attributes_topic: "homeconnect/refrigerator/state"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+    device:
+      identifiers: "fridge"
+      name: "Refrigerator"
+      manufacturer: "Neff"
+      model: "N90 KI8815OD0/01"
+      serial_number: "SERIAL"
+number:
+  - name: "Set Point Temperature"
+    unique_id: "fridge_set_point_temperature"
+    state_topic: "homeconnect/refrigerator/state"
+    value_template: "{{ value_json.SetpointTemperature }}"
+    command_topic: "homeconnect/refrigerator/set"
+    command_template: "[{\"uid\":8199,\"value\": {{ value }} }]"
+    min: 3
+    max: 8
+    icon: mdi:snowflake-thermometer
+    unit_of_measurement: "°C"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+    device:
+      identifiers: "fridge"
+switch:
+  - name: "Super Mode"
+    unique_id: "fridge_super_mode"
+    state_topic: "homeconnect/refrigerator/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":8209,"value":true}]'
+    payload_off: '[{"uid":8209,"value":false}]'
+    command_topic: "homeconnect/refrigerator/set"
+    value_template: "{{ value_json.SuperMode }}"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/freezer/LWT"
+    availability_mode: latest
+    device:
+      identifiers: "fridge"
 ```
 
 ## Dishwasher
