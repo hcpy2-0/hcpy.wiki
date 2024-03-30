@@ -100,7 +100,7 @@ binary_sensor:
     device_class: door
     json_attributes_topic: "homeconnect/freezer/state"
     device:
-      identifiers: "freezer"
+      identifiers: "freezer_SERIAL"
       name: "Freezer"
       manufacturer: "Neff"
       model: "N50 GU7212FE0G/01"
@@ -124,7 +124,7 @@ switch:
       - topic:  "homeconnect/freezer/LWT"
     availability_mode: latest
     device:
-      identifiers: "freezer"
+      identifiers: "freezer_SERIAL"
   - name: "Super Mode"
     unique_id: "freezer_super_mode_SERIAL"
     state_topic: "homeconnect/freezer/state"
@@ -139,7 +139,7 @@ switch:
       - topic:  "homeconnect/freezer/LWT"
     availability_mode: latest
     device:
-      identifiers: "freezer"
+      identifiers: "freezer_SERIAL"
 number:
   - name: "Set Point Temperature"
     unique_id: "freezer_set_point_temperature_SERIAL"
@@ -156,7 +156,7 @@ number:
       - topic:  "homeconnect/freezer/LWT"
     availability_mode: latest
     device:
-      identifiers: "freezer"
+      identifiers: "freezer_SERIAL"
 ```
 ## Refrigerator
 
@@ -175,7 +175,7 @@ binary_sensor:
       - topic:  "homeconnect/freezer/LWT"
     availability_mode: latest
     device:
-      identifiers: "fridge"
+      identifiers: "fridge_SERIAL"
       name: "Refrigerator"
       manufacturer: "Neff"
       model: "N90 KI8815OD0/01"
@@ -196,7 +196,7 @@ number:
       - topic:  "homeconnect/freezer/LWT"
     availability_mode: latest
     device:
-      identifiers: "fridge"
+      identifiers: "fridge_SERIAL"
 switch:
   - name: "Super Mode"
     unique_id: "fridge_super_mode"
@@ -212,7 +212,7 @@ switch:
       - topic:  "homeconnect/freezer/LWT"
     availability_mode: latest
     device:
-      identifiers: "fridge"
+      identifiers: "fridge_SERIAL"
 ```
 
 ## Dishwasher
