@@ -34,7 +34,12 @@ light:
     state_template: "{{ iif(value_json.Lighting, 'on', 'off') }}"
     availability:
       - topic:  "homeconnect/LWT"
-    brightness_template: "{{ value_json.LightingBrightness | float(0) | multiply(2.55) | round(0) }}"
+    brightness_template: >
+      {% if value_json.AmbientLightEnabled %}
+        {{ value_json.AmbientLightBrightness | float(0) | multiply(2.55) | round(0) }}
+      {% else %}
+        0
+      {% endif %}
     command_topic: "homeconnect/hood/set"
     command_on_template: >
         {%- if brightness is defined -%}
