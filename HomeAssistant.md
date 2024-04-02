@@ -19,6 +19,7 @@ fan:
     state_value_template: "{{ value_json.PowerState }}"
     command_topic: "homeconnect/hood/set"
     command_template: "{{ iif(value == 'On', '{\"uid\":539,\"value\":2}', '{\"uid\":539,\"value\":1}') }}"
+    json_attributes_topic: "homeconnect/hood/state"
     payload_on: "On"
     payload_off: "Off"
     device:
