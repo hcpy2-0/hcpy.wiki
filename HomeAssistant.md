@@ -20,6 +20,10 @@ fan:
     command_topic: "homeconnect/hood/set"
     command_template: "{{ iif(value == 'On', '{\"uid\":539,\"value\":2}', '{\"uid\":539,\"value\":1}') }}"
     json_attributes_topic: "homeconnect/hood/state"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/hood/LWT"
+    availability_mode: latest
     payload_on: "On"
     payload_off: "Off"
     device:
@@ -35,6 +39,8 @@ light:
     state_template: "{{ iif(value_json.Lighting, 'on', 'off') }}"
     availability:
       - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/hood/LWT"
+    availability_mode: latest
     brightness_template: >
   brightness_template: >
       {% if value_json.AmbientLightEnabled and value_json.AmbientLightColor == "CustomColor" %}
@@ -243,6 +249,10 @@ sensor:
       manufacturer: "Neff"
       model: "N90"
       serial_number: "SERIAL"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/dishwasher/LWT"
+    availability_mode: latest
   - name: "Dishwasher Door"
     unique_id: "dishwasher_door_SERIAL"
     state_topic: "homeconnect/dishwasher/state"
@@ -252,6 +262,11 @@ sensor:
     device_class: door
     device:
       identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
 ```
 
 ## Coffee Machine
@@ -264,6 +279,11 @@ sensor:
   value_template: "{{ value_json.PowerState }}"
   json_attributes_topic: "homeconnect/coffeemaker/state"
   json_attributes_template: "{{ value_json | tojson }}"
+  availability:
+    - topic:  "homeconnect/LWT"
+    - topic:  "homeconnect/coffeemaker/LWT"
+  availability_mode: latest
+
 ```
 
 # Performing Actions
