@@ -1,4 +1,9 @@
 # Install
+
+- Use the following link to add the repository or follow the additional instructions:
+
+[![Add this add-on repository to your Home Assistant instance.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub%2Ecom%2Fhcpy2%2D0%2Fhcpy%2F)
+
 - open Add-ons in HomeAssistant Settings
 - Go to "Add-On Store"
 - add new repository:
