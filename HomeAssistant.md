@@ -10,7 +10,9 @@ The following examples could be used as a basis for the entities in HomeAssistan
 
 ## Extractor Fan
 
-Neff N90 D96IKW1SOB/04
+<details>
+<summary>Neff N90 D96IKW1SOB/04</summary>
+
 ```yaml
 fan:
   - name: "Hood"
@@ -99,10 +101,12 @@ light:
     device:
       identifiers: "extractor_fan_hood_SERIAL"
 ```
+</details>
 
 ## Freezer
 
-Neff N50 GU7212FE0G/01
+<details>
+<summary>Neff N50 GU7212FE0G/01</summary>
 
 ```yaml
 binary_sensor:
@@ -173,9 +177,13 @@ number:
     device:
       identifiers: "freezer_SERIAL"
 ```
+</details>
+
 ## Refrigerator
 
-Neff N90 KI8815OD0/01
+<details>
+<summary>Neff N90 KI8815OD0/01</summary>
+
 ```yaml
 binary_sensor:
   - name: "Fridge Door"
@@ -229,10 +237,12 @@ switch:
     device:
       identifiers: "fridge_SERIAL"
 ```
+</details>
 
 ## Dishwasher
 
-Neff N90 S189YCX02E/38
+<details>
+<summary>Neff N90 S189YCX02E/38</summary>
 
 ```yaml
 sensor:
@@ -268,8 +278,11 @@ sensor:
     availability_mode: latest
 
 ```
+</details>
 
 ## Coffee Machine
+
+<details>
 
 ```yaml
 sensor:
@@ -285,6 +298,155 @@ sensor:
   availability_mode: latest
 
 ```
+</details>
+
+## Cook Processor
+<details>
+  <summary>Bosch Cookit MCC9555DWC</summary>
+
+```yaml
+switch:
+- name: "Power State"
+  unique_id: "cookprocessor_power_state_SERIAL"
+  icon: mdi:pot-mix
+  state_topic: "homeconnect/cookprocessor/state"
+  state_off: "Standby"
+  state_on: "On"
+  payload_on: '[{"uid":539,"value":2}]'
+  payload_off: '[{"uid":539,"value":3}]'
+  command_topic: "homeconnect/cookprocessor/set"
+  value_template: "{{ value_json.PowerState|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+    name: "Bosch Cookit"
+    manufacturer: "BOSCH"
+    model: "MCC9555DWC/01"
+    serial_number: "SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+sensor:
+- name: "Operation State"
+  unique_id: "cookprocessor_operation_state_SERIAL"
+  icon: mdi:gauge-full
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.OperationState|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+- name: "Active Program"
+  unique_id: "cookprocessor_active_program_SERIAL"
+  icon: mdi:pot-mix
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: >
+    {% set program = '{ "40":"AutomaticProgram", "24":"GuidedProgram", "24577":"ManualProgram", "24578":"Turbo"}'|from_json %}
+    {{ program[value_json.ActiveProgram|string]|default("None") }}
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Selected Program"
+  unique_id: "cookprocessor_selected_program_SERIAL"
+  icon: mdi:pot-mix
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: >
+    {% set program = '{ "40":"AutomaticProgram", "24":"GuidedProgram", "24577":"ManualProgram", "24578":"Turbo"}'|from_json %}
+    {{ program[value_json.ActiveProgram|string]|default("None") }}
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Current Step Remaining Time"
+  unique_id: "cookprocessor_current_step_remaining_time_SERIAL"
+  icon: mdi:progress-clock
+  unit_of_measurement: s
+  device_class: duration
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.CurrentStepRemainingTime|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Current Step Progress"
+  unique_id: "cookprocessor_current_step_progress_SERIAL"
+  icon: mdi:percent
+  unit_of_measurement: "%"
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.CurrentStepProgress|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Total Number Of Steps"
+  unique_id: "cookprocessor_total_number_of_steps_SERIAL"
+  icon: mdi:playlist-edit
+  unit_of_measurement: "steps"
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.TotalNumberOfSteps|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Current Step Number"
+  unique_id: "cookprocessor_current_step_number_SERIAL"
+  icon: mdi:playlist-check
+  unit_of_measurement: "steps"
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.CurrentStepNumber|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Program Progress"
+  unique_id: "cookprocessor_program_progress_SERIAL"
+  icon: mdi:percent
+  unit_of_measurement: "%"
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.ProgramProgress|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+
+- name: "Heatup Progress"
+  unique_id: "cookprocessor_heatup_progress_SERIAL"
+  icon: mdi:thermometer
+  unit_of_measurement: "%"
+  state_topic: "homeconnect/cookprocessor/state"
+  value_template: "{{ value_json.HeatupProgress|default('unavailable') }}"
+  device:
+    identifiers: "BOSCH-MCC9555DWC-SERIAL"
+  availability:
+    - topic: "homeconnect/LWT"
+    - topic: "homeconnect/cookprocessor/LWT"
+  availability_mode: latest
+```
+</details>
 
 # Performing Actions
 
