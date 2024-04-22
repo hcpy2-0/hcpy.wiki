@@ -244,26 +244,34 @@ switch:
 <details>
 <summary>Neff N90 S189YCX02E/38</summary>
 
+Also works with:
+* Bosch SMV88UX36E
+
 ```yaml
-sensor:
-  - name: "Dishwasher"
+switch:
+  - name: "Power"
     unique_id: "dishwasher_SERIAL"
+    icon: mdi:dishwasher
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.PowerState }}"
-    payload_on: "On"
-    payload_off: "Off"
-    json_attributes_topic: "homeconnect/dishwasher/state"
-    device:
-      identifiers: "dishwasher_SERIAL"
-      name: "Dishwasher"
-      manufacturer: "Neff"
-      model: "N90"
-      serial_number: "SERIAL"
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/dishwasher/LWT"
     availability_mode: latest
-  - name: "Dishwasher Door"
+    state_off: "Off"
+    state_on: "On"
+    payload_on: '[{"uid":539,"value":2}]'
+    payload_off: '[{"uid":539,"value":1}]'
+    command_topic: "homeconnect/dishwasher/set"
+    json_attributes_topic: "homeconnect/dishwasher/state"
+    device:
+      identifiers: "dishwasher"
+      name: "Dishwasher"
+      manufacturer: "Neff"
+      model: "N90 S189YCX02E/38"
+      serial_number: "SERIAL"
+sensor:
+  - name: "Door"
     unique_id: "dishwasher_door_SERIAL"
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.DoorState }}"
@@ -275,6 +283,92 @@ sensor:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Active Program"
+    unique_id: "dishwasher_active_program-SERIAL"
+    icon: mdi:dishwasher
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: >
+      {% set program = '{ "8195":"Auto2", "8196":"Eco50", "8197":"Glas40", "8192":"Intensiv70", "8213":"Kurz60", "8215":"MachineCare", "8202":"NightWash", "8200":"PreRinse", "8199":"Quick45"}'|from_json %}
+      {{ program[value_json.ActiveProgram|string]|default("None") }}
+    device:
+      identifiers: "dishwasher-SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Selected Program"
+    unique_id: "dishwasher_selected_program-SERIAL"
+    icon: mdi:dishwasher
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: >
+      {% set program = '{ "8195":"Auto2", "8196":"Eco50", "8197":"Glas40", "8192":"Intensiv70", "8213":"Kurz60", "8215":"MachineCare", "8202":"NightWash", "8200":"PreRinse", "8199":"Quick45"}'|from_json %}
+      {{ program[value_json.SelectedProgram|string]|default("None") }}
+    device:
+      identifiers: "dishwasher-SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Program Phase"
+    unique_id: "dishwasher_program_phase-SERIAL"
+    icon: mdi:gauge-full
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.ProgramPhase|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher-SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Operation State"
+    unique_id: "dishwasher_operation_state"
+    icon: mdi:gauge-full
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.OperationState|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Program Progress"
+    unique_id: "dishwasher_program_progress-SERIAL"
+    icon: mdi:percent
+    unit_of_measurement: "%"
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.ProgramProgress|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher-SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Remaining Program Time"
+    unique_id: "dishwasher_remaining_program_time-SERIAL"
+    icon: mdi:progress-clock
+    unit_of_measurement: s
+    device_class: duration
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.RemainingProgramTime|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher-SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+  - name: "Start In Relative"
+    unique_id: "dishwasher_start_in_relative-SERIAL"
+    icon: mdi:timer-play-outline
+    unit_of_measurement: s
+    device_class: duration
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.StartInRelative|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher-SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
     availability_mode: latest
 
 ```
