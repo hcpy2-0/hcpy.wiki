@@ -600,3 +600,17 @@ icon: mdi:dishwasher
 ```
 
 The `options` array is optional, programs can be triggered with no additional options without it.
+
+## AbortProgram
+
+```yaml
+alias: AbortProgram
+sequence:
+  - service: mqtt.publish
+    metadata: {}
+    data:
+      topic: homeconnect/dishwasher/set
+      payload: '{"uid": 512,"value": true}'
+mode: single
+icon: mdi:dishwasher
+```
