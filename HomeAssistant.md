@@ -610,7 +610,7 @@ sequence:
     metadata: {}
     data:
       topic: homeconnect/dishwasher/set
-      payload: '{"uid": 512,"value": true}'
+      payload: '[{"uid": 512,"value": true}]'
 mode: single
 icon: mdi:dishwasher
 ```
