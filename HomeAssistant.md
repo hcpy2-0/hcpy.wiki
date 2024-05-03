@@ -166,7 +166,7 @@ number:
     value_template: "{{ value_json.SetpointTemperature }}"
     command_topic: "homeconnect/freezer/set"
     command_template: "[{\"uid\":8198,\"value\": {{ value }} }]"
-    min: -24
+    min: -26
     max: -16
     icon: mdi:snowflake-thermometer
     unit_of_measurement: "°C"
