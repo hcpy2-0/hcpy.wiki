@@ -277,6 +277,7 @@ switch:
       model: "N90 S189YCX02E/38"
       serial_number: "SERIAL"
 
+# This is set 4103 on Neff N90 S189YCX02E/38
   - name: "EcoDry"
     unique_id: "dishwasher_ecodry"
     icon: mdi:office-building-cog
