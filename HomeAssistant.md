@@ -1,8 +1,11 @@
 HCPY acts as an MQTT bridge between HomeConnect devices. HomeAssistant can integrate this by creating entities using the `mqtt` yaml configuration. This can be loaded by the main HA `configuration.yaml` with the following entry:
 
 ```yaml
-mqtt: !include mqtt.yaml
+mqtt: !include dishwasher.yaml
+mqtt: !include hood.yaml
 ```
+
+There is no need to reboot HA after modifying these files. They can be reloaded on the fly within the developer tools menu.
 
 # Example Entities
 
@@ -246,18 +249,19 @@ switch:
 
 Also works with:
 * Bosch SMV88UX36E
+* Bosch SMU4ECI15S
 
 ```yaml
 switch:
-  - name: "Power"
-    unique_id: "dishwasher_SERIAL"
+  - name: "Power State"
+    unique_id: "dishwasher_powerstate_SERIAL"
     icon: mdi:dishwasher
     state_topic: "homeconnect/dishwasher/state"
-    value_template: "{{ value_json.PowerState }}"
+    value_template: "{{ value_json.PowerState|default('unavailable') }}"
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
     state_off: "Off"
     state_on: "On"
     payload_on: '[{"uid":539,"value":2}]'
@@ -265,107 +269,576 @@ switch:
     command_topic: "homeconnect/dishwasher/set"
     json_attributes_topic: "homeconnect/dishwasher/state"
     device:
-      identifiers: "dishwasher"
+      identifiers: "dishwasher_SERIAL"
       name: "Dishwasher"
       manufacturer: "Neff"
       model: "N90 S189YCX02E/38"
       serial_number: "SERIAL"
-sensor:
-  - name: "Door"
-    unique_id: "dishwasher_door_SERIAL"
+
+  - name: "EcoDry"
+    unique_id: "dishwasher_ecodry"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":5134,"value":true}]'
+    payload_off: '[{"uid":5134,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.EcoDry|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "ChildLock"
+    unique_id: "dishwasher_childlock"
+    icon: mdi:tune
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":524,"value":true}]'
+    payload_off: '[{"uid":524,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.ChildLock|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "HalfLoad"
+    unique_id: "dishwasher_halfload"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":5124,"value":true}]'
+    payload_off: '[{"uid":5124,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.HalfLoad|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "SilenceOnDemand"
+    unique_id: "dishwasher_silenceondemand"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":5136,"value":true}]'
+    payload_off: '[{"uid":5136,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.SilenceOnDemand|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "VarioSpeedPlus"
+    unique_id: "dishwasher_variospeedplus"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":5127,"value":true}]'
+    payload_off: '[{"uid":5127,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.VarioSpeedPlus|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "ExtraDry"
+    unique_id: "dishwasher_extradry"
+    icon: mdi:office-building-cog
+    entity_category: config
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":4356,"value":true}]'
+    payload_off: '[{"uid":4356,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.ExtraDry|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+button:
+  - name: "Stop"
+    unique_id: "dishwasher_extradry"
+    icon: mdi:stop
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: '[{"uid": 512,"value": true}]'
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/dishwasher/state"
+        value_template: "{{ 'offline' if value_json.OperationState == 'Ready' else 'online' }}"
+
+number:
+  - name: "SilenceOnDemandDefaultTime"
+    unique_id: "dishwasher_silenceondemanddefaulttime"
+    icon: mdi:timer-play-outline
+    entity_category: config
+    retain: true
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.SilenceOnDemandDefaultTime|default('unavailable') / 60 }}"
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: '[{"uid":4382,"value": {{ value * 60 }} }]'
+    min: 1
+    max: 30
+    step: 1
+    mode: box
+    unit_of_measurement: "min"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+select:
+  - name: "EcoAsDefault"
+    unique_id: "dishwasher_ecoasdefault"
+    icon: mdi:cog
+    entity_category: config
+    retain: true
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: >
+      {% if value == "LastProgram" %}
+        [{"uid":4363,"value":0}]
+      {% elif value == "EcoAsDefault" %}
+        [{"uid":4363,"value":1}]
+      {% endif %}
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EcoAsDefault|default('unavailable') }}"
+    options:
+      - "LastProgram"
+      - "EcoAsDefault"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "DryingAssistantAllPrograms"
+    unique_id: "dishwasher_dryingassistantallprograms"
+    icon: mdi:cog
+    entity_category: config
+    retain: true
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: >
+      {% if value == "Off" %}
+        [{"uid":4381,"value":0}]
+      {% elif value == "AllPrograms" %}
+        [{"uid":4381,"value":1}]
+      {% elif value == "EcoAsDefault" %}
+        [{"uid":4381,"value":2}]
+      {% endif %}
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.DryingAssistantAllPrograms|default('unavailable') }}"
+    options:
+      - "Off"
+      - "AllPrograms"
+      - "EcoAsDefault"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "RinseAid"
+    unique_id: "dishwasher_rinseaid"
+    icon: mdi:cog
+    entity_category: config
+    retain: true
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: >
+      {% if value == "Off" %}
+        [{"uid":4354,"value":0}]
+      {% elif value == "R01" %}
+        [{"uid":4354,"value":1}]
+      {% elif value == "R02" %}
+        [{"uid":4354,"value":2}]
+      {% elif value == "R03" %}
+        [{"uid":4354,"value":3}]
+      {% elif value == "R04" %}
+        [{"uid":4354,"value":4}]
+      {% elif value == "R05" %}
+        [{"uid":4354,"value":5}]
+      {% elif value == "R06" %}
+        [{"uid":4354,"value":6}]
+      {% endif %}
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.RinseAid|default('unavailable') }}"
+    options:
+      - "Off"
+      - "R01"
+      - "R02"
+      - "R03"
+      - "R04"
+      - "R05"
+      - "R06"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "SensitivityTurbidity"
+    unique_id: "dishwasher_sensitivityturbidity"
+    icon: mdi:cog
+    entity_category: config
+    retain: true
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: >
+      {% if value == "Standard" %}
+        [{"uid":4355,"value":0}]
+      {% elif value == "Sensitive" %}
+        [{"uid":4355,"value":1}]
+      {% elif value == "VerySensitive" %}
+        [{"uid":4355,"value":2}]
+      {% endif %}
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.SensitivityTurbidity|default('unavailable') }}"
+    options:
+      - "Standard"
+      - "Sensitive"
+      - "VerySensitive"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "WaterHardness"
+    unique_id: "dishwasher_waterhardness"
+    icon: mdi:cog
+    entity_category: config
+    retain: true
+    command_topic: "homeconnect/dishwasher/set"
+    command_template: >
+      {% if value == "H00" %}
+        [{"uid":4367,"value":0}]
+      {% elif value == "H01" %}
+        [{"uid":4367,"value":1}]
+      {% elif value == "H02" %}
+        [{"uid":4367,"value":2}]
+      {% elif value == "H03" %}
+        [{"uid":4367,"value":3}]
+      {% elif value == "H04" %}
+        [{"uid":4367,"value":4}]
+      {% elif value == "H05" %}
+        [{"uid":4367,"value":5}]
+      {% elif value == "H06" %}
+        [{"uid":4367,"value":6}]
+      {% elif value == "H07" %}
+        [{"uid":4367,"value":7}]
+      {% endif %}
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.WaterHardness|default('unavailable') }}"
+    options:
+      - "H00"
+      - "H01"
+      - "H02"
+      - "H03"
+      - "H04"
+      - "H05"
+      - "H06"
+      - "H07"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+binary_sensor:
+  - name: "Dishwasher Door"
+    unique_id: "dishwasher_door"
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.DoorState }}"
+    availability:
+      - topic:  "homeconnect/LWT"
+      - topic:  "homeconnect/dishwasher/LWT"
+    availability_mode: all
     payload_on: "Open"
     payload_off: "Closed"
     device_class: door
     device:
       identifiers: "dishwasher_SERIAL"
+  - name: "Remote Control Start Allowed"
+    unique_id: "dishwasher_remote_control_start_allowed"
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.RemoteControlStartAllowed|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
     availability:
-      - topic:  "homeconnect/LWT"
-      - topic:  "homeconnect/dishwasher/LWT"
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: all
+
+  - name: "RemoteControlActive"
+    unique_id: "dishwasher_remotecontrolactive"
+    icon: mdi:gauge-full
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.RemoteControlActive|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
     availability_mode: latest
+
+  - name: "ChildLock"
+    unique_id: "dishwasher_childlock"
+    icon: mdi:tune
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.ChildLock|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "EcoDry"
+    unique_id: "dishwasher_ecodry"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EcoDry|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "EcoDryActive"
+    unique_id: "dishwasher_ecodryactive"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EcoDryActive|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "HalfLoad"
+    unique_id: "dishwasher_halfload"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.HalfLoad|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "PowerState"
+    unique_id: "dishwasher_powerstate"
+    icon: mdi:dishwasher
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.PowerState|default('unavailable') }}"
+    payload_on: "On"
+    payload_off: "Off"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "SpeedOnDemand"
+    unique_id: "dishwasher_speedondemand"
+    icon: mdi:gauge-full
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.SpeedOnDemand|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "SilenceOnDemand"
+    unique_id: "dishwasher_silenceondemand"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.SilenceOnDemand|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+sensor:
   - name: "Active Program"
-    unique_id: "dishwasher_active_program-SERIAL"
+    unique_id: "dishwasher_active_program"
     icon: mdi:dishwasher
     state_topic: "homeconnect/dishwasher/state"
     value_template: >
       {% set program = '{ "8195":"Auto2", "8196":"Eco50", "8197":"Glas40", "8192":"Intensiv70", "8213":"Kurz60", "8215":"MachineCare", "8202":"NightWash", "8200":"PreRinse", "8199":"Quick45"}'|from_json %}
       {{ program[value_json.ActiveProgram|string]|default("None") }}
     device:
-      identifiers: "dishwasher-SERIAL"
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
+
   - name: "Selected Program"
-    unique_id: "dishwasher_selected_program-SERIAL"
+    unique_id: "dishwasher_selected_program"
     icon: mdi:dishwasher
     state_topic: "homeconnect/dishwasher/state"
     value_template: >
       {% set program = '{ "8195":"Auto2", "8196":"Eco50", "8197":"Glas40", "8192":"Intensiv70", "8213":"Kurz60", "8215":"MachineCare", "8202":"NightWash", "8200":"PreRinse", "8199":"Quick45"}'|from_json %}
       {{ program[value_json.SelectedProgram|string]|default("None") }}
     device:
-      identifiers: "dishwasher-SERIAL"
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
+
   - name: "Program Phase"
-    unique_id: "dishwasher_program_phase-SERIAL"
+    unique_id: "dishwasher_program_phase"
     icon: mdi:gauge-full
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.ProgramPhase|default('unavailable') }}"
     device:
-      identifiers: "dishwasher-SERIAL"
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
+
   - name: "Operation State"
     unique_id: "dishwasher_operation_state"
     icon: mdi:gauge-full
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.OperationState|default('unavailable') }}"
     device:
-      identifiers: "dishwasher"
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
+
   - name: "Program Progress"
-    unique_id: "dishwasher_program_progress-SERIAL"
+    unique_id: "dishwasher_program_progress"
     icon: mdi:percent
     unit_of_measurement: "%"
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.ProgramProgress|default('unavailable') }}"
     device:
-      identifiers: "dishwasher-SERIAL"
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
+
   - name: "Remaining Program Time"
-    unique_id: "dishwasher_remaining_program_time-SERIAL"
+    unique_id: "dishwasher_remainingprogramtime"
     icon: mdi:progress-clock
     unit_of_measurement: s
     device_class: duration
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.RemainingProgramTime|default('unavailable') }}"
     device:
-      identifiers: "dishwasher-SERIAL"
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
+
   - name: "Start In Relative"
-    unique_id: "dishwasher_start_in_relative-SERIAL"
+    unique_id: "dishwasher_start_in_relative"
     icon: mdi:timer-play-outline
     unit_of_measurement: s
     device_class: duration
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.StartInRelative|default('unavailable') }}"
     device:
-      identifiers: "dishwasher-SERIAL"
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: all
+  - name: "SilenceOnDemandRemainingTime"
+    unique_id: "dishwasher_silenceondemandremainingtime"
+    icon: mdi:timer-play-outline
+    unit_of_measurement: s
+    device_class: duration
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.SilenceOnDemandRemainingTime|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "EnergyForecast"
+    unique_id: "dishwasher_energyforecast"
+    icon: mdi:percent
+    unit_of_measurement: "%"
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EnergyForecast|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "WaterForecast"
+    unique_id: "dishwasher_waterforecast"
+    icon: mdi:percent
+    unit_of_measurement: "%"
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.WaterForecast|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
