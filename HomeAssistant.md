@@ -343,7 +343,7 @@ switch:
       - topic: "homeconnect/dishwasher/LWT"
     availability_mode: latest
 
-  - name: "VarioSpeedPlus"
+  - name: "VarioSpeedPlus" # Aka ExtraSpeed
     unique_id: "dishwasher_variospeedplus"
     icon: mdi:office-building-cog
     state_topic: "homeconnect/dishwasher/state"
