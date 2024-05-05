@@ -182,6 +182,8 @@ number:
 ```
 </details>
 
+
+
 ## Refrigerator
 
 <details>
@@ -285,40 +287,6 @@ switch:
     payload_off: '[{"uid":5134,"value":false}]'
     command_topic: "homeconnect/dishwasher/set"
     value_template: "{{ value_json.EcoDry|default('unavailable') }}"
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "ChildLock"
-    unique_id: "dishwasher_childlock"
-    icon: mdi:tune
-    state_topic: "homeconnect/dishwasher/state"
-    state_off: false
-    state_on: true
-    payload_on: '[{"uid":524,"value":true}]'
-    payload_off: '[{"uid":524,"value":false}]'
-    command_topic: "homeconnect/dishwasher/set"
-    value_template: "{{ value_json.ChildLock|default('unavailable') }}"
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "HalfLoad"
-    unique_id: "dishwasher_halfload"
-    icon: mdi:office-building-cog
-    state_topic: "homeconnect/dishwasher/state"
-    state_off: false
-    state_on: true
-    payload_on: '[{"uid":5124,"value":true}]'
-    payload_off: '[{"uid":5124,"value":false}]'
-    command_topic: "homeconnect/dishwasher/set"
-    value_template: "{{ value_json.HalfLoad|default('unavailable') }}"
     device:
       identifiers: "dishwasher_SERIAL"
     availability:
@@ -586,6 +554,7 @@ binary_sensor:
     device_class: door
     device:
       identifiers: "dishwasher_SERIAL"
+
   - name: "Remote Control Start Allowed"
     unique_id: "dishwasher_remote_control_start_allowed"
     state_topic: "homeconnect/dishwasher/state"
@@ -604,62 +573,6 @@ binary_sensor:
     icon: mdi:gauge-full
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.RemoteControlActive|default('unavailable') }}"
-    payload_on: true
-    payload_off: false
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "ChildLock"
-    unique_id: "dishwasher_childlock"
-    icon: mdi:tune
-    state_topic: "homeconnect/dishwasher/state"
-    value_template: "{{ value_json.ChildLock|default('unavailable') }}"
-    payload_on: true
-    payload_off: false
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "EcoDry"
-    unique_id: "dishwasher_ecodry"
-    icon: mdi:office-building-cog
-    state_topic: "homeconnect/dishwasher/state"
-    value_template: "{{ value_json.EcoDry|default('unavailable') }}"
-    payload_on: true
-    payload_off: false
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "EcoDryActive"
-    unique_id: "dishwasher_ecodryactive"
-    icon: mdi:office-building-cog
-    state_topic: "homeconnect/dishwasher/state"
-    value_template: "{{ value_json.EcoDryActive|default('unavailable') }}"
-    payload_on: true
-    payload_off: false
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "HalfLoad"
-    unique_id: "dishwasher_halfload"
-    icon: mdi:office-building-cog
-    state_topic: "homeconnect/dishwasher/state"
-    value_template: "{{ value_json.HalfLoad|default('unavailable') }}"
     payload_on: true
     payload_off: false
     device:
@@ -844,6 +757,104 @@ sensor:
       - topic: "homeconnect/dishwasher/LWT"
     availability_mode: latest
 
+```
+</details>
+
+<details>
+<summary> Model dependent options </summary>
+
+```yaml
+switch:  
+  - name: "HalfLoad"
+    unique_id: "dishwasher_halfload"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":5124,"value":true}]'
+    payload_off: '[{"uid":5124,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.HalfLoad|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "ChildLock"
+    unique_id: "dishwasher_childlock"
+    icon: mdi:tune
+    state_topic: "homeconnect/dishwasher/state"
+    state_off: false
+    state_on: true
+    payload_on: '[{"uid":524,"value":true}]'
+    payload_off: '[{"uid":524,"value":false}]'
+    command_topic: "homeconnect/dishwasher/set"
+    value_template: "{{ value_json.ChildLock|default('unavailable') }}"
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "EcoDry"
+    unique_id: "dishwasher_ecodry"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EcoDry|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+binary_sensor:
+  - name: "HalfLoad"
+    unique_id: "dishwasher_halfload"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.HalfLoad|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "ChildLock"
+    unique_id: "dishwasher_childlock"
+    icon: mdi:tune
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.ChildLock|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
+  - name: "EcoDryActive"
+    unique_id: "dishwasher_ecodryactive"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EcoDryActive|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
 ```
 </details>
 
