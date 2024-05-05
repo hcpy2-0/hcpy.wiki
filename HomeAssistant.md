@@ -624,6 +624,20 @@ binary_sensor:
       - topic: "homeconnect/dishwasher/LWT"
     availability_mode: latest
 
+  - name: "EcoDryActive"
+    unique_id: "dishwasher_ecodryactive"
+    icon: mdi:office-building-cog
+    state_topic: "homeconnect/dishwasher/state"
+    value_template: "{{ value_json.EcoDryActive|default('unavailable') }}"
+    payload_on: true
+    payload_off: false
+    device:
+      identifiers: "dishwasher_SERIAL"
+    availability:
+      - topic: "homeconnect/LWT"
+      - topic: "homeconnect/dishwasher/LWT"
+    availability_mode: latest
+
 sensor:
   - name: "Active Program"
     unique_id: "dishwasher_active_program"
@@ -717,6 +731,7 @@ sensor:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
     availability_mode: all
+
   - name: "SilenceOnDemandRemainingTime"
     unique_id: "dishwasher_silenceondemandremainingtime"
     icon: mdi:timer-play-outline
@@ -833,20 +848,6 @@ binary_sensor:
     icon: mdi:tune
     state_topic: "homeconnect/dishwasher/state"
     value_template: "{{ value_json.ChildLock|default('unavailable') }}"
-    payload_on: true
-    payload_off: false
-    device:
-      identifiers: "dishwasher_SERIAL"
-    availability:
-      - topic: "homeconnect/LWT"
-      - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
-
-  - name: "EcoDryActive"
-    unique_id: "dishwasher_ecodryactive"
-    icon: mdi:office-building-cog
-    state_topic: "homeconnect/dishwasher/state"
-    value_template: "{{ value_json.EcoDryActive|default('unavailable') }}"
     payload_on: true
     payload_off: false
     device:
