@@ -1,11 +1,17 @@
-HCPY acts as an MQTT bridge between HomeConnect devices. HomeAssistant can integrate this by creating entities using the `mqtt` yaml configuration. This can be loaded by the main HA `configuration.yaml` with the following entry:
+HCPY acts as an MQTT bridge between HomeConnect devices. HomeAssistant can integrate this by creating entities using the `package` yaml configuration (wrap all sensors under an `mqtt:` top-level subject. This can be loaded by the main HA `configuration.yaml` with the following entry:
 
 ```yaml
-mqtt: !include dishwasher.yaml
-mqtt: !include hood.yaml
+package: !include dishwasher.yaml
+package: !include hood.yaml
 ```
 
 There is no need to reboot HA after modifying these files. They can be reloaded on the fly within the developer tools menu.
+
+Alternatively include the following directly in `mqtt.yaml` and include with:
+
+```yaml
+mqtt: !include mqtt.yaml
+```
 
 # Example Entities
 
