@@ -34,7 +34,7 @@ fan:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/hood/LWT"
-    availability_mode: latest
+    availability_mode: all
     payload_on: "On"
     payload_off: "Off"
     device:
@@ -51,7 +51,7 @@ light:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/hood/LWT"
-    availability_mode: latest
+    availability_mode: all
     brightness_template: >
   brightness_template: >
       {% if value_json.AmbientLightEnabled and value_json.AmbientLightColor == "CustomColor" %}
@@ -136,7 +136,7 @@ binary_sensor:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
 switch:
   - name: "Eco Mode"
     unique_id: "freezer_eco_mode_SERIAL"
@@ -150,7 +150,7 @@ switch:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
     device:
       identifiers: "freezer_SERIAL"
   - name: "Super Mode"
@@ -165,7 +165,7 @@ switch:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
     device:
       identifiers: "freezer_SERIAL"
 number:
@@ -182,7 +182,7 @@ number:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
     device:
       identifiers: "freezer_SERIAL"
 ```
@@ -207,7 +207,7 @@ binary_sensor:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
     device:
       identifiers: "fridge_SERIAL"
       name: "Refrigerator"
@@ -228,7 +228,7 @@ number:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
     device:
       identifiers: "fridge_SERIAL"
 switch:
@@ -244,7 +244,7 @@ switch:
     availability:
       - topic:  "homeconnect/LWT"
       - topic:  "homeconnect/freezer/LWT"
-    availability_mode: latest
+    availability_mode: all
     device:
       identifiers: "fridge_SERIAL"
 ```
@@ -299,7 +299,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "SilenceOnDemand"
     unique_id: "dishwasher_silenceondemand"
@@ -316,7 +316,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "VarioSpeedPlus" # Aka ExtraSpeed
     unique_id: "dishwasher_variospeedplus"
@@ -333,7 +333,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "ExtraDry"
     unique_id: "dishwasher_extradry"
@@ -351,7 +351,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
 button:
   - name: "Stop"
@@ -385,7 +385,7 @@ number:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
 select:
   - name: "EcoAsDefault"
@@ -410,7 +410,7 @@ select:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "DryingAssistantAllPrograms"
     unique_id: "dishwasher_dryingassistantallprograms"
@@ -437,7 +437,7 @@ select:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "RinseAid"
     unique_id: "dishwasher_rinseaid"
@@ -476,7 +476,7 @@ select:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "SensitivityTurbidity"
     unique_id: "dishwasher_sensitivityturbidity"
@@ -503,7 +503,7 @@ select:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "WaterHardness"
     unique_id: "dishwasher_waterhardness"
@@ -545,7 +545,7 @@ select:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
 binary_sensor:
   - name: "Dishwasher Door"
@@ -587,7 +587,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "PowerState"
     unique_id: "dishwasher_powerstate"
@@ -601,7 +601,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "SpeedOnDemand"
     unique_id: "dishwasher_speedondemand"
@@ -615,7 +615,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "SilenceOnDemand"
     unique_id: "dishwasher_silenceondemand"
@@ -629,7 +629,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "EcoDryActive"
     unique_id: "dishwasher_ecodryactive"
@@ -643,7 +643,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
 sensor:
   - name: "Active Program"
@@ -751,7 +751,7 @@ sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "EnergyForecast"
     unique_id: "dishwasher_energyforecast"
@@ -764,7 +764,7 @@ sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "WaterForecast"
     unique_id: "dishwasher_waterforecast"
@@ -777,7 +777,7 @@ sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
 ```
 </details>
@@ -802,7 +802,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "ChildLock"
     unique_id: "dishwasher_childlock"
@@ -819,7 +819,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "EcoDry"
     unique_id: "dishwasher_ecodry"
@@ -833,7 +833,7 @@ switch:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
 binary_sensor:
   - name: "HalfLoad"
@@ -848,7 +848,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 
   - name: "ChildLock"
     unique_id: "dishwasher_childlock"
@@ -862,7 +862,7 @@ binary_sensor:
     availability:
       - topic: "homeconnect/LWT"
       - topic: "homeconnect/dishwasher/LWT"
-    availability_mode: latest
+    availability_mode: all
 ```
 </details>
 
@@ -881,7 +881,7 @@ sensor:
   availability:
     - topic:  "homeconnect/LWT"
     - topic:  "homeconnect/coffeemaker/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 ```
 </details>
@@ -911,7 +911,7 @@ switch:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 sensor:
 - name: "Operation State"
@@ -924,7 +924,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 - name: "Active Program"
   unique_id: "cookprocessor_active_program_SERIAL"
   icon: mdi:pot-mix
@@ -937,7 +937,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Selected Program"
   unique_id: "cookprocessor_selected_program_SERIAL"
@@ -951,7 +951,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Current Step Remaining Time"
   unique_id: "cookprocessor_current_step_remaining_time_SERIAL"
@@ -965,7 +965,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Current Step Progress"
   unique_id: "cookprocessor_current_step_progress_SERIAL"
@@ -978,7 +978,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Total Number Of Steps"
   unique_id: "cookprocessor_total_number_of_steps_SERIAL"
@@ -991,7 +991,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Current Step Number"
   unique_id: "cookprocessor_current_step_number_SERIAL"
@@ -1004,7 +1004,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Program Progress"
   unique_id: "cookprocessor_program_progress_SERIAL"
@@ -1017,7 +1017,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 
 - name: "Heatup Progress"
   unique_id: "cookprocessor_heatup_progress_SERIAL"
@@ -1030,7 +1030,7 @@ sensor:
   availability:
     - topic: "homeconnect/LWT"
     - topic: "homeconnect/cookprocessor/LWT"
-  availability_mode: latest
+  availability_mode: all
 ```
 </details>
 
