@@ -1091,7 +1091,7 @@ mode: single
 icon: mdi:dishwasher
 ```
 
-The `options` array is optional, programs can be triggered with no additional options without it.
+The `options` array is optional, programs can be triggered with no additional options.
 
 ## AbortProgram
 
@@ -1106,3 +1106,21 @@ sequence:
 mode: single
 icon: mdi:dishwasher
 ```
+
+## Selected Program
+
+Devices that run programs may also listen on `prefix/device_name/selectedProgram`. This allows a program to be selected but not started, and requires a second call to start the program, or a manual start on the device itself.
+
+```yaml
+alias: Select Dishwasher Eco Program
+sequence:
+  - service: mqtt.publish
+    metadata: {}
+    data:
+      topic: homeconnect/dishwasher/selectedProgram
+      payload: '[{"program":8196}]'
+mode: single
+icon: mdi:dishwasher
+```
+
+The `options` array is optional, programs can be triggered with no additional options.
