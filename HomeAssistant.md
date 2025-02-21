@@ -1093,6 +1093,15 @@ icon: mdi:dishwasher
 
 The `options` array is optional, programs can be triggered with no additional options.
 
+For an example Hood, VentingLevel (55308) (1-3 fan speeds) and IntensiveLevel (Powerboost Levels 0-2) have to be set via the ActiveProgram rather than a state change:
+
+```yaml
+action: mqtt.publish
+data:
+  topic: homeconnect/hood/activeProgram
+  payload: '[{"program":55307,"options":[{"uid":55308,"value":1}]}]'
+```
+
 ## AbortProgram
 
 ```yaml
