@@ -16,7 +16,7 @@
 - Click on Addon and install.
 
 # Configure
-- copy your `devices.json` (generated with hc-login.py) to the `share` folder located in homeassistant base dir. 
+- copy your `devices.json` (generated with hc-login.py) to the config folder located in homeassistant base dir. E.g. `/mnt/data/supervisor/addon_configs/########_hcpy/` on the HA OS or `addon_configs/########_hcpy` if accessing it through the Advanced Terminal addon.
 - open the `devices.json` file and check the value of the `host` key. if the host is not a full qualified domain name, add your local domain. eg.: `"host": "SIEMENS-Dishwasher",` change to `"host": "SIEMENS-Dishwasher.fritz.box",` or use the IP address of the device (but then make sure that the device has a static ip).
 
 <img width="966" alt="image" src="https://github.com/hcpy2-0/hcpy/assets/58977600/9b79c287-ec89-4c25-be82-337ba6b1adfc">
