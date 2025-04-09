@@ -19,7 +19,7 @@
 - copy your `devices.json` (generated with hc-login.py) to the config folder located in homeassistant base dir. E.g. `/mnt/data/supervisor/addon_configs/########_hcpy/` on the HA OS or `addon_configs/########_hcpy` if accessing it through the Advanced Terminal addon.
 - open the `devices.json` file and check the value of the `host` key. if the host is not a full qualified domain name, add your local domain. eg.: `"host": "SIEMENS-Dishwasher",` change to `"host": "SIEMENS-Dishwasher.fritz.box",` or use the IP address of the device (but then make sure that the device has a static ip).
 
-<img width="966" alt="image" src="https://github.com/hcpy2-0/hcpy/assets/58977600/9b79c287-ec89-4c25-be82-337ba6b1adfc">
+![image](https://github.com/user-attachments/assets/679a8915-dd46-4f0c-a42f-98bffee7b1d9)
 
 - now go to the addon configuration page and fill out like in the image above.
 - In case you use the mosquitto mqtt addon, simply create an user in homeassistant. Sometimes a reload of the addon is necessary. Then you can use this user for the mqtt auth.
