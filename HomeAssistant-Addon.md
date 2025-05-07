@@ -19,7 +19,7 @@
 # Configure from Advanced SSH & Web Terminal Addon (Preferred)
 
 - Add a user to the SSH addon via the configuration menu
-- Turn off `Protection Mode` and restart the addon
+- Turn off `Protection Mode` and restart the SSH addon
 - Type `docker images` to show installed addon images, take a note of the hcpy `IMAGE ID` value:
 
 ![image](https://github.com/user-attachments/assets/d719981b-c3f1-4b95-845b-802179ca692d)
