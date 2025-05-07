@@ -33,7 +33,7 @@
 ![image](https://github.com/user-attachments/assets/14626682-3705-4aee-9d83-f7cce817b152)
 
 ```
-docker run -ti -v /mnt/data/supervisor/addon_configs/[FOLDERID]_hcpy:/config [IMAGE_ID]/app/hc-login.py /config/devices.json
+docker run -ti -v /mnt/data/supervisor/addon_configs/FOLDERID_hcpy:/config IMAGE_ID /app/hc-login.py /config/devices.json
 ```
 
 - See the later section on Obtaining Code and State for advice on completing the OAUTH challenge/response if required.
@@ -52,7 +52,7 @@ docker run -ti -v /mnt/data/supervisor/addon_configs/[FOLDERID]_hcpy:/config [IM
 ![image](https://github.com/user-attachments/assets/eb68dd96-aa41-4db7-89e4-1fbe2db8504f)
 
 ```
-docker run -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config -ti 0699ceddda4b /app/hc-login.py config/devices.json
+docker run -ti -v /mnt/data/supervisor/addon_configs/FOLDERID_hcpy:/config IMAGE_ID /app/hc-login.py /config/devices.json
 ```
 
 # Obtaining authentication `code` and `state`:
