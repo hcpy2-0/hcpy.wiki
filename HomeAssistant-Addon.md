@@ -14,12 +14,67 @@
 
 - reload the page. The Addon should appear.
 - Click on Addon and install.
+- Start the addon (this creates the relevant config folder for later steps, we don't expect it to run properly yet)
 
-# Configure
-- copy your `devices.json` (generated with hc-login.py) to the config folder located in homeassistant base dir. E.g. `/mnt/data/supervisor/addon_configs/########_hcpy/` on the HA OS or `addon_configs/########_hcpy` if accessing it through the Advanced Terminal addon.
-- open the `devices.json` file and check the value of the `host` key. if the host is not a full qualified domain name, add your local domain. eg.: `"host": "SIEMENS-Dishwasher",` change to `"host": "SIEMENS-Dishwasher.fritz.box",` or use the IP address of the device (but then make sure that the device has a static ip).
+# Configure from Advanced SSH & Web Terminal Addon (Preferred)
+
+- Add a user to the SSH addon via the configuration menu
+- Turn off `Protection Mode` and restart the addon
+- Type `docker images` to show installed addon images, take a note of the hcpy `IMAGE ID` value:
+
+![image](https://github.com/user-attachments/assets/d719981b-c3f1-4b95-845b-802179ca692d)
+
+- Type `ls /addon_configs`, take a note of your hcpy configuration directory unique identifier. This shortcut path will not be used below, ensure you use the full `/mnt/data/supervisor/addon_configs` path:
+
+![image](https://github.com/user-attachments/assets/7f872b9c-5f4a-4c79-b33c-2cb716777ad2)
+
+- Generate `devices.json` file with the following command using the hcpy configuration identifier:
+
+![image](https://github.com/user-attachments/assets/14626682-3705-4aee-9d83-f7cce817b152)
+
+```
+docker run -ti -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config 0699c /app/hc-login.py /config/devices.json
+```
+
+# Configure from HAOS command line
+
+- Make sure you are able to copy and paste from the Hypervisor console or later steps will be difficult to retype
+- Access the command line of your HAOS either via SSH or Hypervisor:
+![image](https://github.com/user-attachments/assets/f659b57a-99a8-407b-8c77-5e862b64593c)
+-  Type `login` to get a shell via the prompt
+- Type `docker images` to show installed addon images:
+
+![image](https://github.com/user-attachments/assets/53652c0a-1d53-47b3-b992-f23b4b4177e3)
+- Type `ls /mnt/data/supervisor/addon_configs/` and take a note of your hcpy configuration directory
+- Take a note of the IMAGE ID of the hcpy addon and run the following command to retrieve the devices.json file by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab. !THIS IS TIME SENSITIVE WOULD RECOMMEND THAT IT IS PERFORMED WITHIN 60s!
+
+![image](https://github.com/user-attachments/assets/eb68dd96-aa41-4db7-89e4-1fbe2db8504f)
+
+```
+docker run -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config -ti 0699ceddda4b /app/hc-login.py config/devices.json
+```
+
+# Obtaining authentication `code` and `state`:
+
+**The challenge response in this step is time-sensitive. Recommend that it is performed  within 60s too prevent issues, as we haven't determined the expiry period.**
+
+- Generate the api-home-connect.com OAUTH URL using the hc-login.py script as detailed above (this can also be performed on a local Python install and the `devices.json` file can be copied to the HA host.
+- Access the URL in the browser (Chrome is recommended):
+![image](https://github.com/user-attachments/assets/c4385d3d-2664-4683-b61e-9ed083fa386d)
+- Press F12 to access developer tools and view the network panel:
+- Login to the first HomeConnect page and you will be redirected to a SingleKeyID login:
+![image](https://github.com/user-attachments/assets/ece532e4-0ddd-4800-9b8c-2215f96d92ed)
+- View the `prod` redirect to `hcauth` (filter by `Doc` in the network filter can help):
+![image](https://github.com/user-attachments/assets/fde971b0-186f-418d-bb2c-653586784e97)
+- Copy and paste the `code` and `state` values (between `=` and `&`) into the the script to generate devices.json
+![image](https://github.com/user-attachments/assets/bebdf80f-d8c0-444c-adac-3ee2e29e24d9)
+- The `code` value will normally end with a `%3D` value, there is no need to URL decode this value
+
+# Final configuration
+- Open the `devices.json` file and check the value of the `host` key. if the host is not a full qualified domain name, add your local domain. eg.: `"host": "SIEMENS-Dishwasher",` change to `"host": "SIEMENS-Dishwasher.fritz.box",` or use the IP address of the device (but then make sure that the device has a static ip).
 
 ![image](https://github.com/user-attachments/assets/679a8915-dd46-4f0c-a42f-98bffee7b1d9)
 
 - now go to the addon configuration page and fill out like in the image above.
 - In case you use the mosquitto mqtt addon, simply create an user in homeassistant. Sometimes a reload of the addon is necessary. Then you can use this user for the mqtt auth.
+- Restart HCPY addon and check the logs to ensure it is working as intended
