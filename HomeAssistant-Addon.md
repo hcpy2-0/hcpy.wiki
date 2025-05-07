@@ -24,7 +24,7 @@
 
 ![image](https://github.com/user-attachments/assets/d719981b-c3f1-4b95-845b-802179ca692d)
 
-- Type `ls /addon_configs`, take a note of your hcpy configuration directory unique identifier. This short path will not be used, ensure you use the full `/mnt/data/supervisor/addon_configs` path in the next step:
+- Type `ls /addon_configs`, take a note of your hcpy configuration directory unique identifier (if this folder doesn't exist ensure you have started the HCPY addon). This short path will not be used, ensure you use the full `/mnt/data/supervisor/addon_configs` path in the next step:
 
 ![image](https://github.com/user-attachments/assets/7f872b9c-5f4a-4c79-b33c-2cb716777ad2)
 
