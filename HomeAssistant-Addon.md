@@ -36,6 +36,8 @@
 docker run -ti -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config 0699c /app/hc-login.py /config/devices.json
 ```
 
+- See the later section on Obtaining Code and State for advice on completing the OAUTH challenge/response if required.
+
 # Configure from HAOS command line
 
 - Make sure you are able to copy and paste from the Hypervisor console or later steps will be difficult to retype
