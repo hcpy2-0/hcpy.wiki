@@ -67,7 +67,7 @@ docker run -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config -ti 0699c
 ![image](https://github.com/user-attachments/assets/ece532e4-0ddd-4800-9b8c-2215f96d92ed)
 - View the `prod` redirect to `hcauth` (filter by `Doc` in the network filter can help):
 ![image](https://github.com/user-attachments/assets/fde971b0-186f-418d-bb2c-653586784e97)
-- Copy and paste the `code` and `state` values (between `=` and `&`) into the the `Input code:` and `Input state@` prompts to generate devices.json
+- Copy and paste the `code` and `state` values (between `=` and `&`) into the the `Input code:` and `Input state::` prompts to generate devices.json
 ![image](https://github.com/user-attachments/assets/bebdf80f-d8c0-444c-adac-3ee2e29e24d9)
 - The `code` value will normally end with a `%3D` value, there is no need to URL decode this value
 
