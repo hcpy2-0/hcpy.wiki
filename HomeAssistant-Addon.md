@@ -28,12 +28,12 @@
 
 ![image](https://github.com/user-attachments/assets/7f872b9c-5f4a-4c79-b33c-2cb716777ad2)
 
-- Run the following command to retrieve the devices.json file by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab.
+- Run the following command (replacing the FOLDERID and IMAGE_ID identifiers with those obtained above) to retrieve the devices.json file  by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab.
 
 ![image](https://github.com/user-attachments/assets/14626682-3705-4aee-9d83-f7cce817b152)
 
 ```
-docker run -ti -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config 0699c /app/hc-login.py /config/devices.json
+docker run -ti -v /mnt/data/supervisor/addon_configs/[FOLDERID]_hcpy:/config [IMAGE_ID]/app/hc-login.py /config/devices.json
 ```
 
 - See the later section on Obtaining Code and State for advice on completing the OAUTH challenge/response if required.
@@ -44,11 +44,11 @@ docker run -ti -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config 0699c
 - Access the command line of your HAOS either via SSH or Hypervisor:
 ![image](https://github.com/user-attachments/assets/f659b57a-99a8-407b-8c77-5e862b64593c)
 -  Type `login` to get a shell via the prompt
-- Type `docker images` to show installed addon images:
+- Type `docker images` to show installed addon images and take a note of the `IMAGE ID` value:
 
 ![image](https://github.com/user-attachments/assets/53652c0a-1d53-47b3-b992-f23b4b4177e3)
 - Type `ls /mnt/data/supervisor/addon_configs/` and take a note of your hcpy configuration directory
-- Take a note of the IMAGE ID of the hcpy addon and run the following command to retrieve the devices.json file by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab.
+- Run the following command (replacing the FOLDERID and IMAGE_ID identifiers with those obtained above) to retrieve the devices.json file  by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab.
 ![image](https://github.com/user-attachments/assets/eb68dd96-aa41-4db7-89e4-1fbe2db8504f)
 
 ```
