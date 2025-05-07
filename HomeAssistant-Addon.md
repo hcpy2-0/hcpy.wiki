@@ -28,7 +28,7 @@
 
 ![image](https://github.com/user-attachments/assets/7f872b9c-5f4a-4c79-b33c-2cb716777ad2)
 
-- Generate `devices.json` file with the following command using the hcpy configuration identifier:
+- Run the following command to retrieve the devices.json file by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab.
 
 ![image](https://github.com/user-attachments/assets/14626682-3705-4aee-9d83-f7cce817b152)
 
@@ -48,8 +48,7 @@ docker run -ti -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config 0699c
 
 ![image](https://github.com/user-attachments/assets/53652c0a-1d53-47b3-b992-f23b4b4177e3)
 - Type `ls /mnt/data/supervisor/addon_configs/` and take a note of your hcpy configuration directory
-- Take a note of the IMAGE ID of the hcpy addon and run the following command to retrieve the devices.json file by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab. !THIS IS TIME SENSITIVE WOULD RECOMMEND THAT IT IS PERFORMED WITHIN 60s!
-
+- Take a note of the IMAGE ID of the hcpy addon and run the following command to retrieve the devices.json file by copy and pasting the generated URL into a browser and observing the relevant `code` and `state` values from the network tab.
 ![image](https://github.com/user-attachments/assets/eb68dd96-aa41-4db7-89e4-1fbe2db8504f)
 
 ```
@@ -58,7 +57,7 @@ docker run -v /mnt/data/supervisor/addon_configs/4790c40a_hcpy:/config -ti 0699c
 
 # Obtaining authentication `code` and `state`:
 
-**The challenge response in this step is time-sensitive. Recommend that it is performed  within 60s too prevent issues, as we haven't determined the expiry period.**
+**The challenge response in this step is time-sensitive. Recommend that it is performed  within 60s to prevent issues, as we haven't determined the expiry period.**
 
 - Generate the api-home-connect.com OAUTH URL using the hc-login.py script as detailed above (this can also be performed on a local Python install and the `devices.json` file can be copied to the HA host.
 - Access the URL in the browser (Chrome is recommended):
