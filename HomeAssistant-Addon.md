@@ -61,10 +61,9 @@ docker run -ti -v /mnt/data/supervisor/addon_configs/FOLDERID_hcpy:/config IMAGE
 
 - Generate the api-home-connect.com OAUTH URL using the hc-login.py script as detailed above (this can also be performed on a local Python install and the `devices.json` file can be copied to the HA host.
 - Access the URL in the browser (Chrome is recommended):
-![image](https://github.com/user-attachments/assets/c4385d3d-2664-4683-b61e-9ed083fa386d)
-- Press F12 to access developer tools and view the network panel:
-- Login to the first HomeConnect page and you will be redirected to a SingleKeyID login:
+
 ![image](https://github.com/user-attachments/assets/ece532e4-0ddd-4800-9b8c-2215f96d92ed)
+- Press F12 to access developer tools and view the network panel, then enter your credentials.
 - View the `prod` redirect to `hcauth` (filter by `Doc` in the network filter can help):
 ![image](https://github.com/user-attachments/assets/fde971b0-186f-418d-bb2c-653586784e97)
 - Copy and paste the `code` and `state` values (between `=` and `&`) into the the `Input code:` and `Input state::` prompts to generate devices.json
